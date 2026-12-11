@@ -7,3 +7,17 @@
 body {
   font-family: "Outfit", sans-serif;
 }
+
+@theme {
+  --animate-scroll-left: scroll-left 25s linear infinite;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

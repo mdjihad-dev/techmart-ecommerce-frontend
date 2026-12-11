@@ -1,9 +1,14 @@
+import Banner from "./component/banner/Banner";
+import Navbar from "./component/navbar/Navbar";
 
 function App() {
   
   return (
     <>
-      <h1 className='text-4xl text-center text-red-600'>Hello World</h1>
+      <div className="max-w-7xl mx-auto">
+        <Navbar></Navbar>
+        <Banner></Banner> 
+      </div>
     </>
   )
 }
