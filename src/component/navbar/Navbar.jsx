@@ -9,7 +9,7 @@ const Navbar = () => {
     const [menu, setMenu] = useState(false);
 
     return (
-        <div className="sticky z-30 top-0 max-lg:collapse lg:mb-48 w-full rounded-md">
+        <div className="sticky z-30 top-0 max-lg:collapse w-full rounded-md">
             <input id="navbar-1-toggle" className="peer hidden" type="checkbox" />
             <label htmlFor="navbar-1-toggle" className="fixed inset-0 hidden max-lg:peer-checked:block"></label>
             <div className="collapse-title navbar flex flex-col md:block">
@@ -83,7 +83,6 @@ const Navbar = () => {
                 </li>
             </ul>
         </div>
-    );
+    )
 };
-
 export default Navbar;

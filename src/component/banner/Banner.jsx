@@ -3,7 +3,7 @@ import InfiniteProductCarousel from "../InfiniteProduct/InfiniteProductCarousel"
 
 const Banner = () => {
   return (
-    <section className="min-h-screen bg-gray-50 px-6 py-16 md:mt-[-165px]">
+    <section className="bg-gray-50 px-6 py-8 my-7">
 
       <div className="mx-auto max-w-6xl text-center">
         <h1 className="text-4xl md:text-5xl font-bold">
