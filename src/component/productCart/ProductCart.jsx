@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const ProductCart = ({data, cart, setCart}) => {
     const {
@@ -16,15 +17,18 @@ const ProductCart = ({data, cart, setCart}) => {
     const [items, setItems] = useState(false);
 
     const handleBtnFuntion = () => {
+
         setItems(true)
 
-        // const filteredData = cart.filter(item => item.id !== cart.id)
-        // if(filteredData){
-        //     alert('already in card')
-        //     return;
-        // }
+        const findData = cart.find(c => c.id === data.id)
+
+        if(findData){
+            toast.error('This product is already in your cart!')
+            return;
+        }
 
         setCart([...cart, data])
+        toast.success("Product added to cart successfully!");
     }
 
     return (

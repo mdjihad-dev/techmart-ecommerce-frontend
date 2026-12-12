@@ -7,12 +7,12 @@ const AvailableProduct = ({responseData, cart, setCart}) => {
     
     return (
         <section>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <h2 className="text-lg font-bold my-4">Available product</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mx-auto">
                 {
                     getData.map(data => <ProductCart cart={cart} setCart={setCart} key={data.id} data={data}></ProductCart>)
                 }
             </div>
-           
         </section>
     );
 };

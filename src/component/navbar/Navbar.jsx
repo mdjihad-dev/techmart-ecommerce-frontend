@@ -4,7 +4,7 @@ import { FaCartShopping } from 'react-icons/fa6';
 import { useState } from 'react';
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { IoCloseSharp } from 'react-icons/io5';
-const Navbar = () => {
+const Navbar = ({cart}) => {
 
     const [menu, setMenu] = useState(false);
 
@@ -32,8 +32,21 @@ const Navbar = () => {
 
 
                     <div className="navbar-end lg:flex space-x-3 hidden md:block">
+
+
                         <button className='btn text-base'><IoMdLogIn />Login</button>
-                        <button className='btn text-base'><FaCartShopping className='text-base'/>Cart</button>
+
+
+                        
+                        <button className="btn btn-ghost gap-2">
+                            <div className="indicator">
+                                <span className="indicator-item badge badge-sm bg-red-500 text-white border-none">
+                                    {cart.length}
+                                </span>
+                                <FaCartShopping className="text-xl" />
+                            </div>
+                            Cart
+                        </button>
                     </div>
                     <div className="navbar-end  space-x-3 md:hidden">
                         <button className='btn text-base'><IoMdLogIn /></button>

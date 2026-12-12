@@ -4,6 +4,7 @@ import Navbar from "./component/navbar/Navbar";
 import AvailableProduct from "./component/availableProduct/AvailableProduct";
 import SectionTab from "./ui/sectionTab/SectionTab";
 import Cart from "./component/cart/Cart";
+import { ToastContainer } from "react-toastify";
 
 const getResponse = async() => {
   const response = await fetch('/data.json');
@@ -15,22 +16,24 @@ const responseData = getResponse();
 function App() {
 
   const [tab, setTab] = useState('View All')
-  const [cart, setCart] = useState([])
 
-  console.log(cart);
+  const [cart, setCart] = useState([])
 
   return (
     <>
       <div className="max-w-7xl mx-auto space-y-10">
-        <Navbar></Navbar>
+        <Navbar cart={cart}></Navbar>
         <Banner></Banner>
 
-        <SectionTab tab={tab} setTab={setTab}></SectionTab>
+        <SectionTab cart={cart} setTab={setTab}></SectionTab>
 
-        <Suspense fallback={'Lodding....'}>
+        <Suspense fallback={'Loading....'}>
           {tab === 'View All' && <AvailableProduct cart={cart} setCart={setCart} responseData={responseData}></AvailableProduct>}
-          {tab === 'Add Card' && <Cart cart={cart}></Cart>}
+          {tab === 'Add Card' && <Cart cart={cart} setCart={setCart}></Cart>}
         </Suspense>
+
+
+        <ToastContainer />
       </div>
     </>
   )
