@@ -77,6 +77,9 @@ const Cart = ({cart, setCart}) => {
                         ))}
 
                         
+                    </div>
+                </>
+            }
                         <div className="text-center space-y-4">
 
                             <div className="mx-auto">
@@ -88,9 +91,6 @@ const Cart = ({cart, setCart}) => {
                             </div>
                             
                         </div>
-                    </div>
-                </>
-            }
         </div>
     );
 };
